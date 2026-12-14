@@ -20,6 +20,7 @@
 		<terms:description xml:lang="en">An ontology for accounting for how human activities impact their environments. 
 		The premise of the ontology is: An agent engages in an activity that impacts an environment.
 		This ontology relies on the claimont, impactont and legalruleml ontologies.</terms:description>
+		<owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.1.0</owl:versionInfo>
 	</owl:Ontology>
   
 	<!-- aiao:Agent class -->

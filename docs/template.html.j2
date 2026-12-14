@@ -59,6 +59,7 @@
     <header>
       <h1>{{ ontology.title or base_name }}</h1>
       {% if ontology.iri %}<div class="iri">IRI: <code>{{ ontology.iri }}</code></div>{% endif %}
+      {% if ontology.version %}<div class="iri">Version: <code>{{ ontology.version }}</code></div>{% endif %}
       {% if ontology.description %}
       <div class="desc defblock defblock--desc"><span class="badge badge--desc">Description</span> {{ ontology.description }}</div>
       {% endif %}
