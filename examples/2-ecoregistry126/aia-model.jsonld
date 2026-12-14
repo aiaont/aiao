@@ -404,7 +404,7 @@
       "@id": "p5874:state/gridEmissions-baseline-monitoringPeriod1-counterfactual",
       "@type": "impactont:State",
       "rdfs:label": "Baseline state: grid emissions for electricity that would have been generated without the project (monitoring period 1)",
-      "impactont:hasModality": "counterfactual",
+      "impactont:hasModality": { "@id": "impactont:Counterfactual" },
       "impactont:hasTemporalLocation": {
         "@id": "p5874:temporallocation/monitoringPeriod1"
       },
@@ -419,7 +419,7 @@
       "@id": "p5874:state/gridEmissions-withProject-monitoringPeriod1-real",
       "@type": "impactont:State",
       "rdfs:label": "Project state: emissions associated with electricity delivered by the project during monitoring period 1",
-      "impactont:hasModality": "real",
+      "impactont:hasModality": { "@id": "impactont:Real" },
       "impactont:hasTemporalLocation": {
         "@id": "p5874:temporallocation/monitoringPeriod1"
       },

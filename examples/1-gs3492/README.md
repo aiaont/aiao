@@ -186,7 +186,7 @@ Then we create a baseline state node and a project state node for the first ship
     {
       "@id": "myns:state-baseline-ship9xxxx14-86366-monper1",
       "@type": "impactont:State",
-      "impactont:hasModality": "counterfactual",
+      "impactont:hasModality": { "@id": "impactont:Counterfactual" },
       "impactont:hasTemporalLocation": {
 		"@id": "/gs3492-ship9xxxx14-86366-monitoringPeriod1"
 	  },
@@ -198,7 +198,7 @@ Then we create a baseline state node and a project state node for the first ship
     {
       "@id": "myns:state-project-ship9xxxx14-86366-monper1",
       "@type": "impactont:State",
-      "impactont:hasModality": "real",
+      "impactont:hasModality": { "@id": "impactont:Real" },
       "impactont:hasTemporalLocation": {
 		"@id": "/gs3492-ship9xxxx14-86366-monitoringPeriod1"
 	  },
