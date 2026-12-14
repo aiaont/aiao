@@ -77,7 +77,7 @@ Activities are governed by various controls:
 
 - `hasObjective`: Links activities and projects to their goals
 - `isPerformedWith`: Connects activities to their instruments
-- `comprisesActivity`: Allows projects to encompass multiple activities
+- `comprisesActivity` (deprecated): Allows projects to encompass multiple activities. Use the generic `impactont:comprises` instead; `comprisesActivity` is retained as a sub-property of it.
 
 ## Usage
 

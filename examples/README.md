@@ -85,7 +85,7 @@ ImpactClaim\
 Everything real that occurred within the project should be connected via:
 
 aiao:Project\
-└─ aiao:comprisesActivity → Activity
+└─ impactont:comprises → Activity
 
 Do not include counterfactual baseline activities in the project container.
 

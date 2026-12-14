@@ -36,18 +36,22 @@
     rdfs:label "StateProvenanceClaim"@en ;
     rdfs:comment "A State Provenance Claim may comprise other State Provenance Claims." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom impactont:Event ;
-            owl:onProperty claimont:hasObject ],
-        [ a owl:Restriction ;
             owl:allValuesFrom impactont:State ;
             owl:onProperty claimont:hasSubject ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom impactont:Event ;
+            owl:onProperty claimont:hasObject ],
         claimont:Claim ;
     skos:definition "A claim about the provenance of a state. 'hasPredicate' can only be 'impactont:hasProvenance'." .
 
 :comprisesActivity a owl:ObjectProperty ;
     rdfs:label "comprisesActivity"@en ;
+    dcterms:isReplacedBy impactont:comprises ;
+    rdfs:comment "Deprecated: use 'impactont:comprises' instead. Retained as a sub-property of 'impactont:comprises' for backward compatibility."@en ;
     rdfs:domain :Project ;
-    rdfs:range :Activity .
+    rdfs:range :Activity ;
+    rdfs:subPropertyOf impactont:comprises ;
+    owl:deprecated true .
 
 :hasActivity a owl:ObjectProperty ;
     rdfs:label "hasActivity"@en ;
@@ -155,11 +159,11 @@
     rdfs:comment "A thing that an agent does, which impacts an environment.",
         "An Activity may comprise other Activities." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :AgentActivityRelation ;
-            owl:onProperty :hasAgentActivityRelation ],
-        [ a owl:Restriction ;
             owl:allValuesFrom :Objective ;
             owl:onProperty :hasObjective ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :AgentActivityRelation ;
+            owl:onProperty :hasAgentActivityRelation ],
         impactont:Event ;
     skos:definition "An event that is orchestrated by an agent." ;
     skos:example "extracting minerals"@en,
@@ -182,11 +186,11 @@
 :Project a owl:Class ;
     rdfs:label "Project"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Objective ;
-            owl:onProperty :hasObjective ],
-        [ a owl:Restriction ;
             owl:allValuesFrom :AgentActivityRelation ;
             owl:onProperty :hasAgentActivityRelation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Objective ;
+            owl:onProperty :hasObjective ],
         impactont:Process ;
     skos:definition "A coordinated set of activities, subject to specific controls. The controls must include at least (a) an objective and (b) a limited duration." .
 
@@ -199,8 +203,8 @@
 		""" .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( :ImpactClaim :StateClaim ) .
+    owl:members ( :NaturalProcess :Project ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( :NaturalProcess :Project ) .
+    owl:members ( :ImpactClaim :StateClaim ) .
 

@@ -1,6 +1,67 @@
 [
   {
-    "@id": "http://w3id.org/aiao#comprisesActivity",
+    "@id": "http://w3id.org/aiao",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Ontology"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "An ontology for accounting for how human activities impact their environments. \n\t\tThe premise of the ontology is: An agent engages in an activity that impacts an environment.\n\t\tThis ontology relies on the claimont, impactont and legalruleml ontologies."
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Anthropogenic Impact Accounting Ontology"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#versionInfo": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#string",
+        "@value": "3.1.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#Objective",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Objective"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://w3id.org/aiao#Control"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#altLabel": [
+      {
+        "@value": "Goal"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A desired state to be effected by an activity."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#example": [
+      {
+        "@language": "en",
+        "@value": "\"The objective of the activity is to apply Intersleek 700 to the hull of vessel 5514393.\""
+      },
+      {
+        "@language": "en",
+        "@value": "\"The objective of the project is to reduce the fuel consumption of our cargo fleet through the application of advanced hull coatings.\""
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#hasDuration",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
@@ -12,7 +73,75 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "comprisesActivity"
+        "@value": "hasDuration"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://www.w3.org/2006/time#Duration"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#ImpactClaim",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "An Impact Claim may comprise other Impact Claims."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "ImpactClaim"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://w3id.org/claimont#Claim"
+      },
+      {
+        "@id": "_:Ne74a2688cbde4a2ea25ddb495f5a1f90"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A claim about the causal relation between an event and a state difference."
+      }
+    ]
+  },
+  {
+    "@id": "_:Ne74a2688cbde4a2ea25ddb495f5a1f90",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/impactont#Impact"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://w3id.org/claimont#hasSubject"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#hasActivity",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/aiao#AgentActivityRelation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasActivity"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
@@ -22,75 +151,139 @@
     ]
   },
   {
-    "@id": "http://w3id.org/aiao#Role",
+    "@id": "http://w3id.org/aiao#AgentActivityRelation",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "The extent to which an agent is accountable for the impact of an activity is determined by the role that they fulfil(led) in the activity."
-      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Role"
+        "@value": "AgentActivityRelation"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "http://w3id.org/aiao#Control"
-      },
-      {
-        "@id": "_:Nbe53b16e5c0b45049c2c6c3d784ef39a"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#equivalentClass": [
-      {
-        "@id": "http://docs.oasis-open.org/legalruleml/ns/v1.0/Role"
+        "@id": "_:N5f46cff452354855a694a24ffff1e645"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "A control that specifies the scope of and/or requirements for an agent's relation to an activity."
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#example": [
-      {
-        "@language": "en",
-        "@value": "project developer"
-      },
-      {
-        "@language": "en",
-        "@value": "project owner"
-      },
-      {
-        "@language": "en",
-        "@value": "calibrator"
-      },
-      {
-        "@language": "en",
-        "@value": "operator"
-      },
-      {
-        "@language": "en",
-        "@value": "representer"
+        "@value": "The relation between an agent and an activity, typically governed by a formal control (such as an employment contract).\n\t\t"
       }
     ]
   },
   {
-    "@id": "_:Nbe53b16e5c0b45049c2c6c3d784ef39a",
+    "@id": "_:N5f46cff452354855a694a24ffff1e645",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
     "http://www.w3.org/2002/07/owl#allValuesFrom": [
       {
-        "@id": "http://w3id.org/aiao#AgentActivityRelation"
+        "@id": "http://w3id.org/aiao#Role"
       }
     ],
     "http://www.w3.org/2002/07/owl#onProperty": [
       {
-        "@id": "http://w3id.org/aiao#governs"
+        "@id": "http://w3id.org/aiao#isGovernedBy"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#StateClaim",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A State Claim may comprise other State Claims."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "StateClaim"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://w3id.org/claimont#Claim"
+      },
+      {
+        "@id": "_:N2fb691e3f67e41c59abf2f1f2a975422"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A claim about the state of a thing."
+      }
+    ]
+  },
+  {
+    "@id": "_:N2fb691e3f67e41c59abf2f1f2a975422",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/impactont#State"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://w3id.org/claimont#hasSubject"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#Instrument",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "An Instrument may comprise other Instruments."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Instrument"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A thing used to perform an activity, but which is neither an input to the activity, nor an output of the activity."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#example": [
+      {
+        "@language": "en",
+        "@value": "boiler"
+      },
+      {
+        "@language": "en",
+        "@value": "truck"
+      },
+      {
+        "@language": "en",
+        "@value": "turbine"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#hasObjective",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "This property is used on the Activity and Project classes. The range should always be an Objective. This is enforced by owl:Restriction (see the definitions of the Activity and Project classes.)"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasObjective"
       }
     ]
   },
@@ -151,6 +344,257 @@
     ]
   },
   {
+    "@id": "_:Neeeeb24460c54018a724319bc235a961",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#AllDisjointClasses"
+    ],
+    "http://www.w3.org/2002/07/owl#members": [
+      {
+        "@list": [
+          {
+            "@id": "http://w3id.org/aiao#ImpactClaim"
+          },
+          {
+            "@id": "http://w3id.org/aiao#StateClaim"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#Activity",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A thing that an agent does, which impacts an environment."
+      },
+      {
+        "@value": "An Activity may comprise other Activities."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Activity"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://w3id.org/impactont#Event"
+      },
+      {
+        "@id": "_:N7899c11f77df49ad9771236d57dbc159"
+      },
+      {
+        "@id": "_:N8b34c2aa1bd244d38ea691f01003e773"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "An event that is orchestrated by an agent."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#example": [
+      {
+        "@language": "en",
+        "@value": "generating electricity"
+      },
+      {
+        "@language": "en",
+        "@value": "extracting minerals"
+      },
+      {
+        "@language": "en",
+        "@value": "protecting a forest"
+      },
+      {
+        "@language": "en",
+        "@value": "restoring a wetland"
+      },
+      {
+        "@language": "en",
+        "@value": "transporting goods"
+      }
+    ]
+  },
+  {
+    "@id": "_:N7899c11f77df49ad9771236d57dbc159",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/aiao#Objective"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://w3id.org/aiao#hasObjective"
+      }
+    ]
+  },
+  {
+    "@id": "_:N8b34c2aa1bd244d38ea691f01003e773",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/aiao#AgentActivityRelation"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://w3id.org/aiao#hasAgentActivityRelation"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#hasAgentActivityRelation",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "This property is used on the Activity and Project classes. The range should always be an AgentActivityRelation. This is enforced by owl:Restriction (see the definitions of the Activity and Project classes.)"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasAgentActivityRelation"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#Project",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Project"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://w3id.org/impactont#Process"
+      },
+      {
+        "@id": "_:Nb5768004778c48d0abbaf22b69b79ecd"
+      },
+      {
+        "@id": "_:N7bf3b2a21f2b497280114e9c68a7f302"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A coordinated set of activities, subject to specific controls. The controls must include at least (a) an objective and (b) a limited duration."
+      }
+    ]
+  },
+  {
+    "@id": "_:Nb5768004778c48d0abbaf22b69b79ecd",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/aiao#Objective"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://w3id.org/aiao#hasObjective"
+      }
+    ]
+  },
+  {
+    "@id": "_:N7bf3b2a21f2b497280114e9c68a7f302",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/aiao#AgentActivityRelation"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://w3id.org/aiao#hasAgentActivityRelation"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#comprisesActivity",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://purl.org/dc/terms/isReplacedBy": [
+      {
+        "@id": "http://w3id.org/impactont#comprises"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Deprecated: use 'impactont:comprises' instead. Retained as a sub-property of 'impactont:comprises' for backward compatibility."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/aiao#Project"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "comprisesActivity"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/aiao#Activity"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://w3id.org/impactont#comprises"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#isPerformedWith",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/aiao#Activity"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "isPerformedWith"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/aiao#Instrument"
+      }
+    ]
+  },
+  {
     "@id": "http://w3id.org/aiao#hasAgent",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
@@ -173,67 +617,93 @@
     ]
   },
   {
-    "@id": "http://w3id.org/aiao#StateProvenanceClaim",
+    "@id": "_:Nca9ab8bc46ad4b5fb6032404a695235a",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#AllDisjointClasses"
+    ],
+    "http://www.w3.org/2002/07/owl#members": [
+      {
+        "@list": [
+          {
+            "@id": "http://w3id.org/aiao#NaturalProcess"
+          },
+          {
+            "@id": "http://w3id.org/aiao#Project"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/aiao#Role",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@value": "A State Provenance Claim may comprise other State Provenance Claims."
+        "@value": "The extent to which an agent is accountable for the impact of an activity is determined by the role that they fulfil(led) in the activity."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "StateProvenanceClaim"
+        "@value": "Role"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "http://w3id.org/claimont#Claim"
+        "@id": "http://w3id.org/aiao#Control"
       },
       {
-        "@id": "_:Nf85719476dfe4f69acae0b0a03a13438"
-      },
+        "@id": "_:N1cc7001810b440bfbf4e08a30c27c68a"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#equivalentClass": [
       {
-        "@id": "_:N75f5ed88f1ea4cd08f61fa5723530535"
+        "@id": "http://docs.oasis-open.org/legalruleml/ns/v1.0/Role"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "A claim about the provenance of a state. 'hasPredicate' can only be 'impactont:hasProvenance'."
+        "@value": "A control that specifies the scope of and/or requirements for an agent's relation to an activity."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#example": [
+      {
+        "@language": "en",
+        "@value": "project developer"
+      },
+      {
+        "@language": "en",
+        "@value": "project owner"
+      },
+      {
+        "@language": "en",
+        "@value": "calibrator"
+      },
+      {
+        "@language": "en",
+        "@value": "operator"
+      },
+      {
+        "@language": "en",
+        "@value": "representer"
       }
     ]
   },
   {
-    "@id": "_:Nf85719476dfe4f69acae0b0a03a13438",
+    "@id": "_:N1cc7001810b440bfbf4e08a30c27c68a",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
     "http://www.w3.org/2002/07/owl#allValuesFrom": [
       {
-        "@id": "http://w3id.org/impactont#State"
+        "@id": "http://w3id.org/aiao#AgentActivityRelation"
       }
     ],
     "http://www.w3.org/2002/07/owl#onProperty": [
       {
-        "@id": "http://w3id.org/claimont#hasSubject"
-      }
-    ]
-  },
-  {
-    "@id": "_:N75f5ed88f1ea4cd08f61fa5723530535",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/impactont#Event"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/claimont#hasObject"
+        "@id": "http://w3id.org/aiao#governs"
       }
     ]
   },
@@ -261,293 +731,6 @@
     "http://www.w3.org/2002/07/owl#inverseOf": [
       {
         "@id": "http://w3id.org/aiao#isGovernedBy"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#Objective",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Objective"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://w3id.org/aiao#Control"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#altLabel": [
-      {
-        "@value": "Goal"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A desired state to be effected by an activity."
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#example": [
-      {
-        "@language": "en",
-        "@value": "\"The objective of the activity is to apply Intersleek 700 to the hull of vessel 5514393.\""
-      },
-      {
-        "@language": "en",
-        "@value": "\"The objective of the project is to reduce the fuel consumption of our cargo fleet through the application of advanced hull coatings.\""
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#hasAgentActivityRelation",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "This property is used on the Activity and Project classes. The range should always be an AgentActivityRelation. This is enforced by owl:Restriction (see the definitions of the Activity and Project classes.)"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasAgentActivityRelation"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#Instrument",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "An Instrument may comprise other Instruments."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Instrument"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A thing used to perform an activity, but which is neither an input to the activity, nor an output of the activity."
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#example": [
-      {
-        "@language": "en",
-        "@value": "boiler"
-      },
-      {
-        "@language": "en",
-        "@value": "truck"
-      },
-      {
-        "@language": "en",
-        "@value": "turbine"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#Control",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "A Control may comprise other Controls, e.g., a methodology (a Control) defines many conditions to be met (which are Controls themselves)."
-      },
-      {
-        "@value": "The implementation plan and monitoring plan for an activity are controls."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Control"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#equivalentClass": [
-      {
-        "@id": "http://www.ruleml.org/spec/Rule"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A thing that limits or directs another thing."
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#example": [
-      {
-        "@language": "en",
-        "@value": "implementation plan"
-      },
-      {
-        "@language": "en",
-        "@value": "monitoring plan"
-      },
-      {
-        "@language": "en",
-        "@value": "methodology"
-      },
-      {
-        "@language": "en",
-        "@value": "employment contract"
-      }
-    ]
-  },
-  {
-    "@id": "_:Nb3df6386dab847b4b5545dc78823bda5",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#AllDisjointClasses"
-    ],
-    "http://www.w3.org/2002/07/owl#members": [
-      {
-        "@list": [
-          {
-            "@id": "http://w3id.org/aiao#NaturalProcess"
-          },
-          {
-            "@id": "http://w3id.org/aiao#Project"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#ImpactClaim",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "An Impact Claim may comprise other Impact Claims."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "ImpactClaim"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://w3id.org/claimont#Claim"
-      },
-      {
-        "@id": "_:Nb8aaa18c3221402797aa94036aa538a5"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A claim about the causal relation between an event and a state difference."
-      }
-    ]
-  },
-  {
-    "@id": "_:Nb8aaa18c3221402797aa94036aa538a5",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/impactont#Impact"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/claimont#hasSubject"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Ontology"
-    ],
-    "http://purl.org/dc/terms/description": [
-      {
-        "@language": "en",
-        "@value": "An ontology for accounting for how human activities impact their environments. \n\t\tThe premise of the ontology is: An agent engages in an activity that impacts an environment.\n\t\tThis ontology relies on the claimont, impactont and legalruleml ontologies."
-      }
-    ],
-    "http://purl.org/dc/terms/title": [
-      {
-        "@language": "en",
-        "@value": "Anthropogenic Impact Accounting Ontology"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#versionInfo": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-        "@value": "3.1.0"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#hasObjective",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "This property is used on the Activity and Project classes. The range should always be an Objective. This is enforced by owl:Restriction (see the definitions of the Activity and Project classes.)"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasObjective"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#hasDuration",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/aiao#Project"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasDuration"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://www.w3.org/2006/time#Duration"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#isPerformedWith",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/aiao#Activity"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "isPerformedWith"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/aiao#Instrument"
       }
     ]
   },
@@ -604,172 +787,6 @@
     ]
   },
   {
-    "@id": "http://w3id.org/aiao#AgentActivityRelation",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "AgentActivityRelation"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "_:N96cf0ea53b0145318b49d51b4a3bd10d"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "The relation between an agent and an activity, typically governed by a formal control (such as an employment contract).\n\t\t"
-      }
-    ]
-  },
-  {
-    "@id": "_:N96cf0ea53b0145318b49d51b4a3bd10d",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/aiao#Role"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/aiao#isGovernedBy"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#hasActivity",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/aiao#AgentActivityRelation"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasActivity"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/aiao#Activity"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#StateClaim",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "A State Claim may comprise other State Claims."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "StateClaim"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://w3id.org/claimont#Claim"
-      },
-      {
-        "@id": "_:N4904c473710c4ca1a1c839ef5f52168f"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A claim about the state of a thing."
-      }
-    ]
-  },
-  {
-    "@id": "_:N4904c473710c4ca1a1c839ef5f52168f",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/impactont#State"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/claimont#hasSubject"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#Project",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Project"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://w3id.org/impactont#Process"
-      },
-      {
-        "@id": "_:N4557db5a87644fe58c47ef9857fa3a4e"
-      },
-      {
-        "@id": "_:N6bce4c3dc6df4c68b44ac517ccaff129"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A coordinated set of activities, subject to specific controls. The controls must include at least (a) an objective and (b) a limited duration."
-      }
-    ]
-  },
-  {
-    "@id": "_:N4557db5a87644fe58c47ef9857fa3a4e",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/aiao#Objective"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/aiao#hasObjective"
-      }
-    ]
-  },
-  {
-    "@id": "_:N6bce4c3dc6df4c68b44ac517ccaff129",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/aiao#AgentActivityRelation"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/aiao#hasAgentActivityRelation"
-      }
-    ]
-  },
-  {
     "@id": "http://w3id.org/aiao#NaturalProcess",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
@@ -792,110 +809,115 @@
     ]
   },
   {
-    "@id": "_:N0a25e4c69fef47889b6210b108d53f38",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#AllDisjointClasses"
-    ],
-    "http://www.w3.org/2002/07/owl#members": [
-      {
-        "@list": [
-          {
-            "@id": "http://w3id.org/aiao#ImpactClaim"
-          },
-          {
-            "@id": "http://w3id.org/aiao#StateClaim"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/aiao#Activity",
+    "@id": "http://w3id.org/aiao#Control",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@value": "A thing that an agent does, which impacts an environment."
+        "@value": "A Control may comprise other Controls, e.g., a methodology (a Control) defines many conditions to be met (which are Controls themselves)."
       },
       {
-        "@value": "An Activity may comprise other Activities."
+        "@value": "The implementation plan and monitoring plan for an activity are controls."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Activity"
+        "@value": "Control"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+    "http://www.w3.org/2002/07/owl#equivalentClass": [
       {
-        "@id": "http://w3id.org/impactont#Event"
-      },
-      {
-        "@id": "_:Na2c1e40374f24e07b6f319279a4a1df3"
-      },
-      {
-        "@id": "_:N928ceb68cb27476cb4c0ee78976934d7"
+        "@id": "http://www.ruleml.org/spec/Rule"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "An event that is orchestrated by an agent."
+        "@value": "A thing that limits or directs another thing."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#example": [
       {
         "@language": "en",
-        "@value": "generating electricity"
+        "@value": "implementation plan"
       },
       {
         "@language": "en",
-        "@value": "extracting minerals"
+        "@value": "monitoring plan"
       },
       {
         "@language": "en",
-        "@value": "protecting a forest"
+        "@value": "methodology"
       },
       {
         "@language": "en",
-        "@value": "restoring a wetland"
-      },
-      {
-        "@language": "en",
-        "@value": "transporting goods"
+        "@value": "employment contract"
       }
     ]
   },
   {
-    "@id": "_:Na2c1e40374f24e07b6f319279a4a1df3",
+    "@id": "http://w3id.org/aiao#StateProvenanceClaim",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "A State Provenance Claim may comprise other State Provenance Claims."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "StateProvenanceClaim"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://w3id.org/claimont#Claim"
+      },
+      {
+        "@id": "_:Naa9ef0cdcffc49519cfb0796a3bdcecf"
+      },
+      {
+        "@id": "_:Nb056862dd97442e18c2a5c5e0b0821a0"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A claim about the provenance of a state. 'hasPredicate' can only be 'impactont:hasProvenance'."
+      }
+    ]
+  },
+  {
+    "@id": "_:Naa9ef0cdcffc49519cfb0796a3bdcecf",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
     "http://www.w3.org/2002/07/owl#allValuesFrom": [
       {
-        "@id": "http://w3id.org/aiao#Objective"
+        "@id": "http://w3id.org/impactont#State"
       }
     ],
     "http://www.w3.org/2002/07/owl#onProperty": [
       {
-        "@id": "http://w3id.org/aiao#hasObjective"
+        "@id": "http://w3id.org/claimont#hasSubject"
       }
     ]
   },
   {
-    "@id": "_:N928ceb68cb27476cb4c0ee78976934d7",
+    "@id": "_:Nb056862dd97442e18c2a5c5e0b0821a0",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
     "http://www.w3.org/2002/07/owl#allValuesFrom": [
       {
-        "@id": "http://w3id.org/aiao#AgentActivityRelation"
+        "@id": "http://w3id.org/impactont#Event"
       }
     ],
     "http://www.w3.org/2002/07/owl#onProperty": [
       {
-        "@id": "http://w3id.org/aiao#hasAgentActivityRelation"
+        "@id": "http://w3id.org/claimont#hasObject"
       }
     ]
   }

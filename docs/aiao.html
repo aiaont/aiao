@@ -43,6 +43,7 @@
     .badge--def { background: var(--def-accent); }
     .badge--ex { background: var(--ex-accent); }
     .badge--desc { background: var(--desc-accent); }
+    .badge--deprecated { background: #b45309; margin-left: .5rem; vertical-align: middle; }
     .defblock { padding: .5rem .75rem; border-radius: 4px; margin: .5rem 0 .75rem; border-left: 4px solid transparent; }
     .defblock--def { border-left-color: var(--def-accent); background: var(--def-bg); }
     .defblock--ex { border-left-color: var(--ex-accent); background: var(--ex-bg); }
@@ -334,10 +335,12 @@
       <section>
         <h2>Properties</h2>
           <div class="item" id="prop--comprisesActivity">
-            <h3>comprisesActivity</h3>
+            <h3>comprisesActivity<span class="badge badge--deprecated">deprecated</span></h3>
             <div class="meta">IRI: <code>http://w3id.org/aiao#comprisesActivity</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">Deprecated: use 'impactont:comprises' instead. Retained as a sub-property of 'impactont:comprises' for backward compatibility.</div>
 
 
             <div class="kv">
@@ -347,6 +350,9 @@
                 <div class="key">Range</div>
                 <div>
                     <a href="#cls--Activity">:Activity</a>                </div>
+                <div class="key">SubProperty Of</div>
+                <div>
+                    <a href="#prop-impactont-comprises">impactont:comprises</a>                </div>
             </div>
           </div>
           <div class="item" id="prop--governs">

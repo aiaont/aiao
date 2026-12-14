@@ -268,10 +268,14 @@
 		<rdfs:range rdf:resource="#Instrument"/>
 	</owl:ObjectProperty>  
   
-		<owl:ObjectProperty rdf:about="http://w3id.org/aiao#comprisesActivity">
+	<owl:ObjectProperty rdf:about="http://w3id.org/aiao#comprisesActivity">
 		<rdfs:label xml:lang="en">comprisesActivity</rdfs:label>
+		<owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+		<rdfs:subPropertyOf rdf:resource="http://w3id.org/impactont#comprises"/>
 		<rdfs:domain rdf:resource="#Project"/>
 		<rdfs:range rdf:resource="#Activity"/>
+		<rdfs:comment xml:lang="en">Deprecated: use 'impactont:comprises' instead. Retained as a sub-property of 'impactont:comprises' for backward compatibility.</rdfs:comment>
+		<terms:isReplacedBy rdf:resource="http://w3id.org/impactont#comprises"/>
 	</owl:ObjectProperty>    
   
 	<owl:ObjectProperty rdf:about="http://w3id.org/aiao#hasDuration">

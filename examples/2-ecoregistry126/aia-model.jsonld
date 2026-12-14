@@ -127,7 +127,7 @@
       "aiao:hasTemporalLocation": {
         "@id": "p5874:temporallocation/creditingPeriod1"
       },
-      "aiao:comprisesActivity": [
+      "impactont:comprises": [
         {
           "@id": "p5874:activity/projectSolarElectricityGeneration-monitoringPeriod1"
         },

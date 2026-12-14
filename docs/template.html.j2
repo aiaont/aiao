@@ -43,6 +43,7 @@
     .badge--def { background: var(--def-accent); }
     .badge--ex { background: var(--ex-accent); }
     .badge--desc { background: var(--desc-accent); }
+    .badge--deprecated { background: #b45309; margin-left: .5rem; vertical-align: middle; }
     .defblock { padding: .5rem .75rem; border-radius: 4px; margin: .5rem 0 .75rem; border-left: 4px solid transparent; }
     .defblock--def { border-left-color: var(--def-accent); background: var(--def-bg); }
     .defblock--ex { border-left-color: var(--ex-accent); background: var(--ex-bg); }
@@ -103,7 +104,7 @@
         {% endif %}
         {% for c in classes %}
           <div class="item" id="{{ c.anchor | replace('#','') }}">
-            <h3>{{ c.label }}</h3>
+            <h3>{{ c.label }}{% if c.deprecated %}<span class="badge badge--deprecated">deprecated</span>{% endif %}</h3>
             <div class="meta">IRI: <code>{{ c.iri }}</code></div>
 
             {# SKOS definitions first #}
@@ -174,7 +175,7 @@
         {% endif %}
         {% for p in properties %}
           <div class="item" id="{{ p.anchor | replace('#','') }}">
-            <h3>{{ p.label }}</h3>
+            <h3>{{ p.label }}{% if p.deprecated %}<span class="badge badge--deprecated">deprecated</span>{% endif %}</h3>
             <div class="meta">IRI: <code>{{ p.iri }}</code></div>
 
             {# SKOS definitions first #}
