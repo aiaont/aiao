@@ -12,13 +12,18 @@ An impact is a change between two states, not a standalone numeric value.
 
 **Best practice:**
 
-- Always create:
+- Never model emission reductions as a single literal.
+- When both states have been (or can be) quantified, create:
   - Two `impactont:State` nodes
   - One `impactont:Impact` node
     linking them via:
   - `impactont:hasStateA`
   - `impactont:hasStateB`
-- Never model emission reductions as a single literal.
+- When only the change itself is quantified — e.g. a targeted reduction stated before the intervention, or a monitored reduction reported without the underlying absolute values — create instead:
+  - One `impactont:StateDelta` node, carrying the change as an `impactont:IndicatorValueDelta` (via `impactont:hasIndicatorValueDelta`)
+  - One `impactont:Impact` node linking to it via `impactont:hasStateDelta`
+- The change is always understood as State B minus State A (so a reduction is a negative delta), whichever pattern is used.
+- Give every state and every state delta a modality (`impactont:hasModality`): `impactont:Counterfactual` for a baseline or a targeted/projected change, `impactont:Real` for a monitored one.
 
 ---
 
