@@ -37,12 +37,12 @@
     rdfs:comment "A State Provenance Claim may comprise other State Provenance Claims." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom impactont:State ;
-            owl:onProperty claimont:hasSubject ],
+            owl:onProperty rdf:subject ],
         [ a owl:Restriction ;
             owl:allValuesFrom impactont:Event ;
-            owl:onProperty claimont:hasObject ],
+            owl:onProperty rdf:object ],
         claimont:Claim ;
-    skos:definition "A claim about the provenance of a state. 'hasPredicate' can only be 'impactont:hasProvenance'." .
+    skos:definition "A claim about the provenance of a state. Its 'rdf:predicate' can only be 'impactont:hasProvenance'." .
 
 :comprisesActivity a owl:ObjectProperty ;
     rdfs:label "comprisesActivity"@en ;
@@ -91,7 +91,7 @@
     rdfs:comment "An Impact Claim may comprise other Impact Claims." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom impactont:Impact ;
-            owl:onProperty claimont:hasSubject ],
+            owl:onProperty rdf:subject ],
         claimont:Claim ;
     skos:definition "A claim about the causal relation between an event and a state difference." .
 
@@ -128,7 +128,7 @@
     rdfs:comment "A State Claim may comprise other State Claims." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom impactont:State ;
-            owl:onProperty claimont:hasSubject ],
+            owl:onProperty rdf:subject ],
         claimont:Claim ;
     skos:definition "A claim about the state of a thing." .
 
@@ -159,11 +159,11 @@
     rdfs:comment "A thing that an agent does, which impacts an environment.",
         "An Activity may comprise other Activities." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Objective ;
-            owl:onProperty :hasObjective ],
-        [ a owl:Restriction ;
             owl:allValuesFrom :AgentActivityRelation ;
             owl:onProperty :hasAgentActivityRelation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Objective ;
+            owl:onProperty :hasObjective ],
         impactont:Event ;
     skos:definition "An event that is orchestrated by an agent." ;
     skos:example "extracting minerals"@en,

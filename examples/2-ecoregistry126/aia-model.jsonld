@@ -733,16 +733,16 @@
       "@id": "p5874:claim/state-gridEmissions-baseline-monitoringPeriod1",
       "@type": "aiao:StateClaim",
       "rdfs:label": "StateClaim: baseline grid emissions for displaced electricity (monitoring period 1)",
-      "claimont:hasSubject": {
+      "rdf:subject": {
         "@id": "p5874:thing/turkeyNationalElectricityGrid"
       },
-      "claimont:hasPredicate": {
+      "rdf:predicate": {
         "@id": "impactont:hasState"
       },
-      "claimont:hasObject": {
+      "rdf:object": {
         "@id": "p5874:state/gridEmissions-baseline-monitoringPeriod1-counterfactual"
       },
-      "claimont:hasClaimant": {
+      "claimont:isMadeBy": {
         "@id": "p5874:agent/ekobil-environmental-services-and-consultancy-ltd"
       },
       "claimont:isSupportedBy": [
@@ -758,16 +758,16 @@
       "@id": "p5874:claim/state-gridEmissions-withProject-monitoringPeriod1",
       "@type": "aiao:StateClaim",
       "rdfs:label": "StateClaim: project-period grid emissions for electricity delivered by the project (monitoring period 1)",
-      "claimont:hasSubject": {
+      "rdf:subject": {
         "@id": "p5874:thing/turkeyNationalElectricityGrid"
       },
-      "claimont:hasPredicate": {
+      "rdf:predicate": {
         "@id": "impactont:hasState"
       },
-      "claimont:hasObject": {
+      "rdf:object": {
         "@id": "p5874:state/gridEmissions-withProject-monitoringPeriod1-real"
       },
-      "claimont:hasClaimant": {
+      "claimont:isMadeBy": {
         "@id": "p5874:agent/ekobil-environmental-services-and-consultancy-ltd"
       },
       "claimont:isSupportedBy": [
@@ -783,16 +783,16 @@
       "@id": "p5874:claim/provenance-gridEmissions-baseline-monitoringPeriod1",
       "@type": "aiao:StateProvenanceClaim",
       "rdfs:label": "StateProvenanceClaim: provenance of baseline grid-emissions state (monitoring period 1)",
-      "claimont:hasSubject": {
+      "rdf:subject": {
         "@id": "p5874:state/gridEmissions-baseline-monitoringPeriod1-counterfactual"
       },
-      "claimont:hasPredicate": {
+      "rdf:predicate": {
         "@id": "impactont:hasProvenance"
       },
-      "claimont:hasObject": {
+      "rdf:object": {
         "@id": "p5874:activity/counterfactualGridElectricityGeneration-monitoringPeriod1"
       },
-      "claimont:hasClaimant": {
+      "claimont:isMadeBy": {
         "@id": "p5874:agent/ekobil-environmental-services-and-consultancy-ltd"
       },
       "claimont:isSupportedBy": [
@@ -811,16 +811,16 @@
       "@id": "p5874:claim/provenance-gridEmissions-withProject-monitoringPeriod1",
       "@type": "aiao:StateProvenanceClaim",
       "rdfs:label": "StateProvenanceClaim: provenance of with-project grid-emissions state (monitoring period 1)",
-      "claimont:hasSubject": {
+      "rdf:subject": {
         "@id": "p5874:state/gridEmissions-withProject-monitoringPeriod1-real"
       },
-      "claimont:hasPredicate": {
+      "rdf:predicate": {
         "@id": "impactont:hasProvenance"
       },
-      "claimont:hasObject": {
+      "rdf:object": {
         "@id": "p5874:activity/projectSolarElectricityGeneration-monitoringPeriod1"
       },
-      "claimont:hasClaimant": {
+      "claimont:isMadeBy": {
         "@id": "p5874:agent/ekobil-environmental-services-and-consultancy-ltd"
       },
       "claimont:isSupportedBy": [
@@ -836,16 +836,16 @@
       "@id": "p5874:claim/impactProvenance-emissionReductions-monitoringPeriod1",
       "@type": "aiao:ImpactClaim",
       "rdfs:label": "ImpactClaim: provenance (cause) of emission-reductions impact (20/09/2020–30/09/2023)",
-      "claimont:hasSubject": {
+      "rdf:subject": {
         "@id": "p5874:impact/emissionReductions-monitoringPeriod1"
       },
-      "claimont:hasPredicate": {
+      "rdf:predicate": {
         "@id": "impactont:hasProvenance"
       },
-      "claimont:hasObject": {
+      "rdf:object": {
         "@id": "p5874:activity/projectSolarElectricityGeneration-monitoringPeriod1"
       },
-      "claimont:hasClaimant": {
+      "claimont:isMadeBy": {
         "@id": "p5874:agent/ekobil-environmental-services-and-consultancy-ltd"
       },
       "claimont:isSupportedBy": [

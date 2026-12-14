@@ -66,17 +66,19 @@ State\
 
 Do not attach causal properties directly to states if you want claims to be accountable.
 
+A claim is a reified statement: use `rdf:subject`, `rdf:predicate` and `rdf:object` (the former `claimont:hasSubject` / `hasPredicate` / `hasObject` are deprecated). The predicate must always be a property identified by an IRI.
+
 StateProvenanceClaim\
 
-- subject = State\
-- predicate = impactont:hasProvenance\
-- object = Event
+- rdf:subject = State\
+- rdf:predicate = impactont:hasProvenance\
+- rdf:object = Event
 
 ImpactClaim\
 
-- subject = Impact (state difference)\
-- predicate = impactont:hasProvenance\
-- object = Event
+- rdf:subject = Impact (state difference)\
+- rdf:predicate = impactont:hasProvenance\
+- rdf:object = Event
 
 ---
 
@@ -108,7 +110,7 @@ AgentActivityRelation\
 
 Every claim should have:
 
-`claimont:hasClaimant` → Agent
+`claimont:isMadeBy` → Agent
 
 Impact accounting without a claimant is incomplete.
 
