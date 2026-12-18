@@ -10,12 +10,14 @@
 @prefix ruleml: <http://www.ruleml.org/spec/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://w3id.org/aiao> a owl:Ontology ;
     dcterms:description """An ontology for accounting for how human activities impact their environments. 
 		The premise of the ontology is: An agent engages in an activity that impacts an environment.
 		This ontology relies on the claimont, impactont and legalruleml ontologies."""@en ;
-    dcterms:title "Anthropogenic Impact Accounting Ontology"@en .
+    dcterms:title "Anthropogenic Impact Accounting Ontology"@en ;
+    owl:versionInfo "3.1.0"^^xsd:string .
 
 :Environment a owl:Class ;
     rdfs:label "Environment"@en ;
@@ -30,37 +32,26 @@
         "The economy of Australia (an economic environment)"@en,
         "Tribeca Mall (a physical environment)"@en .
 
-:Role a owl:Class ;
-    rdfs:label "Role"@en ;
-    rdfs:comment "The extent to which an agent is accountable for the impact of an activity is determined by the role that they fulfil(led) in the activity." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :AgentActivityRelation ;
-            owl:onProperty :governs ],
-        :Control ;
-    owl:equivalentClass lrml:Role ;
-    skos:definition "A control that specifies the scope of and/or requirements for an agent's relation to an activity." ;
-    skos:example "calibrator"@en,
-        "operator"@en,
-        "project developer"@en,
-        "project owner"@en,
-        "representer"@en .
-
 :StateProvenanceClaim a owl:Class ;
     rdfs:label "StateProvenanceClaim"@en ;
     rdfs:comment "A State Provenance Claim may comprise other State Provenance Claims." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom impactont:Event ;
-            owl:onProperty claimont:hasObject ],
-        [ a owl:Restriction ;
             owl:allValuesFrom impactont:State ;
-            owl:onProperty claimont:hasSubject ],
+            owl:onProperty rdf:subject ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom impactont:Event ;
+            owl:onProperty rdf:object ],
         claimont:Claim ;
-    skos:definition "A claim about the provenance of a state. 'hasPredicate' can only be 'impactont:hasProvenance'." .
+    skos:definition "A claim about the provenance of a state. Its 'rdf:predicate' can only be 'impactont:hasProvenance'." .
 
 :comprisesActivity a owl:ObjectProperty ;
     rdfs:label "comprisesActivity"@en ;
+    dcterms:isReplacedBy impactont:comprises ;
+    rdfs:comment "Deprecated: use 'impactont:comprises' instead. Retained as a sub-property of 'impactont:comprises' for backward compatibility."@en ;
     rdfs:domain :Project ;
-    rdfs:range :Activity .
+    rdfs:range :Activity ;
+    rdfs:subPropertyOf impactont:comprises ;
+    owl:deprecated true .
 
 :hasActivity a owl:ObjectProperty ;
     rdfs:label "hasActivity"@en ;
@@ -100,7 +91,7 @@
     rdfs:comment "An Impact Claim may comprise other Impact Claims." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom impactont:Impact ;
-            owl:onProperty claimont:hasSubject ],
+            owl:onProperty rdf:subject ],
         claimont:Claim ;
     skos:definition "A claim about the causal relation between an event and a state difference." .
 
@@ -117,12 +108,27 @@
     rdfs:subClassOf impactont:Process ;
     skos:definition "A series of interrelated or interacting natural events without a primary human cause." .
 
+:Role a owl:Class ;
+    rdfs:label "Role"@en ;
+    rdfs:comment "The extent to which an agent is accountable for the impact of an activity is determined by the role that they fulfil(led) in the activity." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :AgentActivityRelation ;
+            owl:onProperty :governs ],
+        :Control ;
+    owl:equivalentClass lrml:Role ;
+    skos:definition "A control that specifies the scope of and/or requirements for an agent's relation to an activity." ;
+    skos:example "calibrator"@en,
+        "operator"@en,
+        "project developer"@en,
+        "project owner"@en,
+        "representer"@en .
+
 :StateClaim a owl:Class ;
     rdfs:label "StateClaim"@en ;
     rdfs:comment "A State Claim may comprise other State Claims." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom impactont:State ;
-            owl:onProperty claimont:hasSubject ],
+            owl:onProperty rdf:subject ],
         claimont:Claim ;
     skos:definition "A claim about the state of a thing." .
 
@@ -153,11 +159,11 @@
     rdfs:comment "A thing that an agent does, which impacts an environment.",
         "An Activity may comprise other Activities." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Objective ;
-            owl:onProperty :hasObjective ],
-        [ a owl:Restriction ;
             owl:allValuesFrom :AgentActivityRelation ;
             owl:onProperty :hasAgentActivityRelation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Objective ;
+            owl:onProperty :hasObjective ],
         impactont:Event ;
     skos:definition "An event that is orchestrated by an agent." ;
     skos:example "extracting minerals"@en,
@@ -190,6 +196,9 @@
 
 :AgentActivityRelation a owl:Class ;
     rdfs:label "AgentActivityRelation"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Role ;
+            owl:onProperty :isGovernedBy ] ;
     skos:definition """The relation between an agent and an activity, typically governed by a formal control (such as an employment contract).
 		""" .
 

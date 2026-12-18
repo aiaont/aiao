@@ -12,13 +12,18 @@ An impact is a change between two states, not a standalone numeric value.
 
 **Best practice:**
 
-- Always create:
+- Never model emission reductions as a single literal.
+- When both states have been (or can be) quantified, create:
   - Two `impactont:State` nodes
   - One `impactont:Impact` node
     linking them via:
   - `impactont:hasStateA`
   - `impactont:hasStateB`
-- Never model emission reductions as a single literal.
+- When only the change itself is quantified — e.g. a targeted reduction stated before the intervention, or a monitored reduction reported without the underlying absolute values — create instead:
+  - One `impactont:StateDelta` node, carrying the change as an `impactont:IndicatorValueDelta` (via `impactont:hasIndicatorValueDelta`)
+  - One `impactont:Impact` node linking to it via `impactont:hasStateDelta`
+- The change is always understood as State B minus State A (so a reduction is a negative delta), whichever pattern is used.
+- Give every state and every state delta a modality (`impactont:hasModality`): `impactont:Counterfactual` for a baseline or a targeted/projected change, `impactont:Real` for a monitored one.
 
 ---
 
@@ -61,17 +66,19 @@ State\
 
 Do not attach causal properties directly to states if you want claims to be accountable.
 
+A claim is a reified statement: use `rdf:subject`, `rdf:predicate` and `rdf:object` (the former `claimont:hasSubject` / `hasPredicate` / `hasObject` are deprecated). The predicate must always be a property identified by an IRI.
+
 StateProvenanceClaim\
 
-- subject = State\
-- predicate = impactont:hasProvenance\
-- object = Event
+- rdf:subject = State\
+- rdf:predicate = impactont:hasProvenance\
+- rdf:object = Event
 
 ImpactClaim\
 
-- subject = Impact (state difference)\
-- predicate = impactont:hasProvenance\
-- object = Event
+- rdf:subject = Impact (state difference)\
+- rdf:predicate = impactont:hasProvenance\
+- rdf:object = Event
 
 ---
 
@@ -80,7 +87,7 @@ ImpactClaim\
 Everything real that occurred within the project should be connected via:
 
 aiao:Project\
-└─ aiao:comprisesActivity → Activity
+└─ impactont:comprises → Activity
 
 Do not include counterfactual baseline activities in the project container.
 
@@ -103,7 +110,7 @@ AgentActivityRelation\
 
 Every claim should have:
 
-`claimont:hasClaimant` → Agent
+`claimont:isMadeBy` → Agent
 
 Impact accounting without a claimant is incomplete.
 

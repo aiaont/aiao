@@ -20,6 +20,7 @@
 		<terms:description xml:lang="en">An ontology for accounting for how human activities impact their environments. 
 		The premise of the ontology is: An agent engages in an activity that impacts an environment.
 		This ontology relies on the claimont, impactont and legalruleml ontologies.</terms:description>
+		<owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3.1.0</owl:versionInfo>
 	</owl:Ontology>
   
 	<!-- aiao:Agent class -->
@@ -42,11 +43,11 @@
 		<rdfs:subClassOf rdf:resource="http://w3id.org/claimont#Claim"/>
 		<rdfs:subClassOf>
 			<owl:Restriction>
-				<owl:onProperty rdf:resource="http://w3id.org/claimont#hasSubject"/>
+				<owl:onProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"/>
 				<owl:allValuesFrom rdf:resource="http://w3id.org/impactont#Impact"/>
 			</owl:Restriction>
 		</rdfs:subClassOf>			
-		<skos:definition>A claim about the causal relation between an event and a state difference.</skos:definition>
+		<skos:definition>A claim about the causal relation between an event and a state delta.</skos:definition>
 		<rdfs:label xml:lang="en">ImpactClaim</rdfs:label>
 		<rdfs:comment>An Impact Claim may comprise other Impact Claims.</rdfs:comment>
 	</owl:Class>
@@ -56,7 +57,7 @@
 		<rdfs:subClassOf rdf:resource="http://w3id.org/claimont#Claim"/>
 		<rdfs:subClassOf>
 			<owl:Restriction>
-				<owl:onProperty rdf:resource="http://w3id.org/claimont#hasSubject"/>
+				<owl:onProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"/>
 				<owl:allValuesFrom rdf:resource="http://w3id.org/impactont#State"/>
 			</owl:Restriction>
 		</rdfs:subClassOf>			
@@ -70,17 +71,17 @@
 		<rdfs:subClassOf rdf:resource="http://w3id.org/claimont#Claim"/>
 		<rdfs:subClassOf>
 			<owl:Restriction>
-				<owl:onProperty rdf:resource="http://w3id.org/claimont#hasSubject"/>
+				<owl:onProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"/>
 				<owl:allValuesFrom rdf:resource="http://w3id.org/impactont#State"/>
 			</owl:Restriction>
 		</rdfs:subClassOf>		
 		<rdfs:subClassOf>
 			<owl:Restriction>
-				<owl:onProperty rdf:resource="http://w3id.org/claimont#hasObject"/>
+				<owl:onProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#object"/>
 				<owl:allValuesFrom rdf:resource="http://w3id.org/impactont#Event"/>
 			</owl:Restriction>
 		</rdfs:subClassOf>		
-		<skos:definition>A claim about the provenance of a state. 'hasPredicate' can only be 'impactont:hasProvenance'.</skos:definition>
+		<skos:definition>A claim about the provenance of a state. Its 'rdf:predicate' can only be 'impactont:hasProvenance'.</skos:definition>
 		<rdfs:label xml:lang="en">StateProvenanceClaim</rdfs:label>
 		<rdfs:comment>A State Provenance Claim may comprise other State Provenance Claims.</rdfs:comment>
 	</owl:Class>   
@@ -267,10 +268,14 @@
 		<rdfs:range rdf:resource="#Instrument"/>
 	</owl:ObjectProperty>  
   
-		<owl:ObjectProperty rdf:about="http://w3id.org/aiao#comprisesActivity">
+	<owl:ObjectProperty rdf:about="http://w3id.org/aiao#comprisesActivity">
 		<rdfs:label xml:lang="en">comprisesActivity</rdfs:label>
+		<owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+		<rdfs:subPropertyOf rdf:resource="http://w3id.org/impactont#comprises"/>
 		<rdfs:domain rdf:resource="#Project"/>
 		<rdfs:range rdf:resource="#Activity"/>
+		<rdfs:comment xml:lang="en">Deprecated: use 'impactont:comprises' instead. Retained as a sub-property of 'impactont:comprises' for backward compatibility.</rdfs:comment>
+		<terms:isReplacedBy rdf:resource="http://w3id.org/impactont#comprises"/>
 	</owl:ObjectProperty>    
   
 	<owl:ObjectProperty rdf:about="http://w3id.org/aiao#hasDuration">

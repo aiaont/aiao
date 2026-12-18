@@ -43,6 +43,7 @@
     .badge--def { background: var(--def-accent); }
     .badge--ex { background: var(--ex-accent); }
     .badge--desc { background: var(--desc-accent); }
+    .badge--deprecated { background: #b45309; margin-left: .5rem; vertical-align: middle; }
     .defblock { padding: .5rem .75rem; border-radius: 4px; margin: .5rem 0 .75rem; border-left: 4px solid transparent; }
     .defblock--def { border-left-color: var(--def-accent); background: var(--def-bg); }
     .defblock--ex { border-left-color: var(--ex-accent); background: var(--ex-bg); }
@@ -58,7 +59,7 @@
   <div class="wrap">
     <header>
       <h1>Anthropogenic Impact Accounting Ontology</h1>
-<div class="iri">IRI: <code>http://w3id.org/aiao</code></div>      <div class="desc defblock defblock--desc"><span class="badge badge--desc">Description</span> An ontology for accounting for how human activities impact their environments. 
+<div class="iri">IRI: <code>http://w3id.org/aiao</code></div><div class="iri">Version: <code>3.1.0</code></div>      <div class="desc defblock defblock--desc"><span class="badge badge--desc">Description</span> An ontology for accounting for how human activities impact their environments. 
 		The premise of the ontology is: An agent engages in an activity that impacts an environment.
 		This ontology relies on the claimont, impactont and legalruleml ontologies.</div>
       <div class="prefixes">
@@ -105,12 +106,6 @@
                 <div class="comment">A thing that an agent does, which impacts an environment.</div>
                 <div class="comment">An Activity may comprise other Activities.</div>
 
-              <div class="section-title"><span class="badge badge--ex">SKOS</span>Example</div>
-                <div class="defblock defblock--ex">generating electricity</div>
-                <div class="defblock defblock--ex">extracting minerals</div>
-                <div class="defblock defblock--ex">protecting a forest</div>
-                <div class="defblock defblock--ex">restoring a wetland</div>
-                <div class="defblock defblock--ex">transporting goods</div>
 
             <div class="kv">
                 <div class="key">SubClass Of</div>
@@ -137,10 +132,6 @@
 		prescribe such distinctions.</div>
                 <div class="comment">An Agent may comprise other Agents.</div>
 
-              <div class="section-title"><span class="badge badge--ex">SKOS</span>Example</div>
-                <div class="defblock defblock--ex">Jane Doe (as a natural person)</div>
-                <div class="defblock defblock--ex">Intermart Inc. (as a legal person)</div>
-                <div class="defblock defblock--ex">User1234 on TalkSomeMore social media platform (as a cyber persona)</div>
 
             <div class="kv">
                 <div class="key">SubClass Of</div>
@@ -178,11 +169,6 @@
                 <div class="comment">A Control may comprise other Controls, e.g., a methodology (a Control) defines many conditions to be met (which are Controls themselves).</div>
                 <div class="comment">The implementation plan and monitoring plan for an activity are controls.</div>
 
-              <div class="section-title"><span class="badge badge--ex">SKOS</span>Example</div>
-                <div class="defblock defblock--ex">implementation plan</div>
-                <div class="defblock defblock--ex">monitoring plan</div>
-                <div class="defblock defblock--ex">methodology</div>
-                <div class="defblock defblock--ex">employment contract</div>
 
             <div class="kv">
                 <div class="key">Superclass Of</div>
@@ -204,13 +190,6 @@
                 <div class="comment">This definition is not limited to physical or natural environments - social, political, economic, legal, etc. environments are also included.</div>
                 <div class="comment">An Environment may comprise other Environments.</div>
 
-              <div class="section-title"><span class="badge badge--ex">SKOS</span>Example</div>
-                <div class="defblock defblock--ex">The Manhattan Workaholics Support Group (a social environment)</div>
-                <div class="defblock defblock--ex">The Republic of Indonesia (a political environment)</div>
-                <div class="defblock defblock--ex">The economy of Australia (an economic environment)</div>
-                <div class="defblock defblock--ex">A legal environment created by some set of consumer protection laws</div>
-                <div class="defblock defblock--ex">Tribeca Mall (a physical environment)</div>
-                <div class="defblock defblock--ex">Lake Victoria (a natural environment)</div>
 
             <div class="kv">
                 <div class="key">SubClass Of</div>
@@ -245,10 +224,6 @@
               <div class="section-title">Comments</div>
                 <div class="comment">An Instrument may comprise other Instruments.</div>
 
-              <div class="section-title"><span class="badge badge--ex">SKOS</span>Example</div>
-                <div class="defblock defblock--ex">boiler</div>
-                <div class="defblock defblock--ex">truck</div>
-                <div class="defblock defblock--ex">turbine</div>
 
             <div class="kv">
                 <div class="key">In Range Of</div>
@@ -279,9 +254,6 @@
                 <div class="defblock defblock--def">A desired state to be effected by an activity.</div>
 
 
-              <div class="section-title"><span class="badge badge--ex">SKOS</span>Example</div>
-                <div class="defblock defblock--ex">"The objective of the activity is to apply Intersleek 700 to the hull of vessel 5514393."</div>
-                <div class="defblock defblock--ex">"The objective of the project is to reduce the fuel consumption of our cargo fleet through the application of advanced hull coatings."</div>
 
             <div class="kv">
                 <div class="key">SubClass Of</div>
@@ -317,12 +289,6 @@
               <div class="section-title">Comments</div>
                 <div class="comment">The extent to which an agent is accountable for the impact of an activity is determined by the role that they fulfil(led) in the activity.</div>
 
-              <div class="section-title"><span class="badge badge--ex">SKOS</span>Example</div>
-                <div class="defblock defblock--ex">project developer</div>
-                <div class="defblock defblock--ex">project owner</div>
-                <div class="defblock defblock--ex">calibrator</div>
-                <div class="defblock defblock--ex">operator</div>
-                <div class="defblock defblock--ex">representer</div>
 
             <div class="kv">
                 <div class="key">SubClass Of</div>
@@ -352,7 +318,7 @@
             <div class="meta">IRI: <code>http://w3id.org/aiao#StateProvenanceClaim</code></div>
 
               <div class="section-title"><span class="badge badge--def">SKOS</span>Definition</div>
-                <div class="defblock defblock--def">A claim about the provenance of a state. 'hasPredicate' can only be 'impactont:hasProvenance'.</div>
+                <div class="defblock defblock--def">A claim about the provenance of a state. Its 'rdf:predicate' can only be 'impactont:hasProvenance'.</div>
 
               <div class="section-title">Comments</div>
                 <div class="comment">A State Provenance Claim may comprise other State Provenance Claims.</div>
@@ -369,10 +335,12 @@
       <section>
         <h2>Properties</h2>
           <div class="item" id="prop--comprisesActivity">
-            <h3>comprisesActivity</h3>
+            <h3>comprisesActivity<span class="badge badge--deprecated">deprecated</span></h3>
             <div class="meta">IRI: <code>http://w3id.org/aiao#comprisesActivity</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">Deprecated: use 'impactont:comprises' instead. Retained as a sub-property of 'impactont:comprises' for backward compatibility.</div>
 
 
             <div class="kv">
@@ -382,6 +350,9 @@
                 <div class="key">Range</div>
                 <div>
                     <a href="#cls--Activity">:Activity</a>                </div>
+                <div class="key">SubProperty Of</div>
+                <div>
+                    <a href="#prop-impactont-comprises">impactont:comprises</a>                </div>
             </div>
           </div>
           <div class="item" id="prop--governs">

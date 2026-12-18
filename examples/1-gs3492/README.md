@@ -186,7 +186,7 @@ Then we create a baseline state node and a project state node for the first ship
     {
       "@id": "myns:state-baseline-ship9xxxx14-86366-monper1",
       "@type": "impactont:State",
-      "impactont:hasModality": "counterfactual",
+      "impactont:hasModality": { "@id": "impactont:Counterfactual" },
       "impactont:hasTemporalLocation": {
 		"@id": "/gs3492-ship9xxxx14-86366-monitoringPeriod1"
 	  },
@@ -198,7 +198,7 @@ Then we create a baseline state node and a project state node for the first ship
     {
       "@id": "myns:state-project-ship9xxxx14-86366-monper1",
       "@type": "impactont:State",
-      "impactont:hasModality": "real",
+      "impactont:hasModality": { "@id": "impactont:Real" },
       "impactont:hasTemporalLocation": {
 		"@id": "/gs3492-ship9xxxx14-86366-monitoringPeriod1"
 	  },
@@ -341,14 +341,14 @@ Then we can create an aiao:StateClaim node for the baseline state of the first s
     {
       "@id": "myns:claim-state-baseline-ship9xxxx14-86366-monper1",
       "@type": "aiao:StateClaim",
-      "claimont:hasClaimant": {
+      "claimont:isMadeBy": {
         "@id": "/internationalPaintLtd"
       },
-      "claimont:hasSubject": {
+      "rdf:subject": {
         "@id": "/ship9xxxx14-86366"
       },	  
-      "claimont:hasPredicate": { "@id": "impactont:hasState" },
-      "claimont:hasObject": {
+      "rdf:predicate": { "@id": "impactont:hasState" },
+      "rdf:object": {
         "@id": "/state-baseline-ship9xxxx14-86366-monper1"
       },
       "claimont:isSupportedBy": {
@@ -365,14 +365,14 @@ The claim for the ship's project state during the same period will be near-ident
     {
       "@id": "myns:claim-state-project-ship9xxxx14-86366-monper1",
       "@type": "aiao:StateClaim",
-      "claimont:hasClaimant": {
+      "claimont:isMadeBy": {
         "@id": "/internationalPaintLtd"
       },
-      "claimont:hasSubject": {
+      "rdf:subject": {
         "@id": "/ship9xxxx14-86366"
       },
-      "claimont:hasPredicate": { "@id": "impactont:hasState" },
-      "claimont:hasObject": {
+      "rdf:predicate": { "@id": "impactont:hasState" },
+      "rdf:object": {
         "@id": "/state-project-ship9xxxx14-86366-monper1"
       },	  
       "claimont:isSupportedBy": {
@@ -400,14 +400,14 @@ Then we can create the impact claim's node:
     {
       "@id": "myns:claim-impact-project-ship9xxxx14-86366-monper1",
       "@type": "aiao:ImpactClaim",
-      "claimont:hasClaimant": {
+      "claimont:isMadeBy": {
         "@id": "/internationalPaintLtd"
       },
-      "claimont:hasSubject": {
+      "rdf:subject": {
         "@id": "/impact-baselineVsProject-ship9xxxx14-86366-monper1"
       },
-      "claimont:hasPredicate": {"@id": "impactont:hasProvenance"},
-      "claimont:hasObject": {
+      "rdf:predicate": {"@id": "impactont:hasProvenance"},
+      "rdf:object": {
         "@id": "/gs3492"
       },
       "claimont:isSupportedBy": [
